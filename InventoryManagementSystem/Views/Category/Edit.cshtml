@@ -1,0 +1,78 @@
+﻿@model InventoryManagementSystem.Models.Category
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="mb-4">
+        <h1 class="fw-bold">Edit Category</h1>
+        <p class="text-muted">Update the category information</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card border-0 shadow-sm" style="max-width: 700px;">
+        <div class="card-body p-4">
+
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="CategoryId" />
+
+                <!-- Category Name -->
+                <div class="mb-4">
+                    <label asp-for="CategoryName" class="form-label fw-semibold">
+                        Category Name
+                    </label>
+
+                    <input asp-for="CategoryName"
+                           class="form-control"
+                           placeholder="Enter category name" />
+
+                    <span asp-validation-for="CategoryName"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label fw-semibold">
+                        Description
+                    </label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter category description"></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex gap-2">
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+                        Save Changes
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-light px-4">
+                        ← Back to Categories
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

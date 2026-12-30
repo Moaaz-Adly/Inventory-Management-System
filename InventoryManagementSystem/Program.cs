@@ -1,3 +1,8 @@
+using InventoryManagementSystem.Models;
+using Microsoft.EntityFrameworkCore;
+using InventoryManagementSystem.Services;
+
+
 namespace InventoryManagementSystem
 {
     public class Program
@@ -8,6 +13,13 @@ namespace InventoryManagementSystem
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<InventoryDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+            builder.Services.AddHttpClient();
+
+            builder.Services.AddScoped<InventoryAssistantService>();
 
             var app = builder.Build();
 
@@ -27,7 +39,7 @@ namespace InventoryManagementSystem
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Dashboard}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
